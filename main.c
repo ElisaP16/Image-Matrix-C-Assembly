@@ -1,12 +1,34 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include <windows.h> 
+
+#define RUNS 30     // number of runs for ave exec time 
 
 int nums[12];
 float final_nums[12];
 int i, height, width;
 
+// TODO: Implement in IntToDouble.asm
+extern void imgCvtGrayIntToDouble(int *in, double *out, int size);
 
+// high-precision timer to get execution time 
+static double time_ms(void){
+    LARGE_INTEGER f, c;
+    QueryPerformanceFrequency(&f);          // if hardware supports counter, return nonzero val 
+    QueryPerformanceCounter(&c);            // if func succeeds, return nonzero val
+    
+    // milliseconds = c (QPC val) * 1000 / f (QPF val) 
+    return (double)c.QuadPart * 1000.0 / (double)f.QuadPart; 
+}
+
+// TODO: implement a check for asm output. return 1 if correct 
+static int check(int *in, double *out, int size){
+    for(int i = 0; i < size; i++){
+        if(out[i] != (double)in[i] / 255.0) 
+        return 0; 
+    }
+}
 void display() {
     printf("The floats are:\n");
     for (i = 0; i < 12; i++) {
@@ -15,8 +37,9 @@ void display() {
     printf("\n");
 }
 
+// TODO: Implement a function that gets the time of the asm execution avg time in ms 
 
-int main() {
+ int main(){
     printf("Input Height: ");
     scanf("%d", &height);
 
@@ -48,9 +71,25 @@ int main() {
         inputImage[i] = (uint8_t)pixel;
     }
 
+    //======assembly function to convert integers to double-prec float here=======
+    imgCvtGrayIntToDouble(inputImage, outputImage, size); 
+
+    // populate final nums with first 12 results 
+    for(int i = 0; i < 12 && i < size; i++)
+        final_nums[i] = (float)outputImage[i]; 
     display();  // Call display function to show the floats
 
-    //======assembly function to convert integers to floats here=======
+    // print the full output img 
+    print("Output image (%d x %d):\n", height, width); 
+    for(int r = 0; r < height; r++){
+        for (int c = 0; c < width; c++)
+            printf("%.2f ", outputImage[r * width + c]); 
+        printf("\n");
+    }
+
+    printf("Correctness check: %s\n", check(inputImage, outputImage, size) ? "PASSED" : "FAILED"); 
+
+    // TODO: Print the timing of assembly func 
 
     free(inputImage);
     free(outputImage);
