@@ -1,18 +1,25 @@
-# Image-Matrix-C-Assembly
+# Grayscale Image Matrix Int to Float (C-Assembly) 
 
-<img width="519" height="218" alt="image" src="https://github.com/user-attachments/assets/66586b01-267a-4507-9006-a596a7d08583" />
+# LBYARCH S30G - Group 05 
 
-# 10*10
+# Project Description 
+This is a program that converts the grayscale image representation from int based to double-precision float based using C and x86 assembly language. The project was written, compiled, and ran using Visual Studio. 
+ 
+# Project Demo
+https://drive.google.com/file/d/1g4yq63dui9IHlN65X-kX3mAr5VA72JGU/view?usp=drive_link 
+
+# Program Output
+## 10*10
 ### Height: 10
 ### Width: 10
 ### Integers: (100 "64"s)
 ### Output:
 
+<img width="519" height="218" alt="image" src="https://github.com/user-attachments/assets/66586b01-267a-4507-9006-a596a7d08583" />
 
 ### Average Execution Time: 0.001140ms
 
-
-# 10*10
+## 10*10
 
 ### Height: 10
 
@@ -24,7 +31,6 @@
 
 <img width="566" height="215" alt="image" src="https://github.com/user-attachments/assets/935d5a48-ed56-4112-b656-4548b4ced43a" />
 
-
 ### Average Execution Time: 0.000703ms
 
 ### Analysis:
@@ -32,7 +38,7 @@ The test of this matrix ran the fastest among all the matrix sizes. This is like
 
 ***
 
-# 100*100
+## 100*100
 
 ### Height: 100
 
@@ -46,7 +52,7 @@ The test of this matrix ran the fastest among all the matrix sizes. This is like
 ### Average Execution Time: 0.041147ms
 
 
-### 100*100
+## 100*100
 
 ### Height: 100
 
@@ -65,7 +71,7 @@ The test for this matrix size ran relatively quickly as well. Compared with the 
 
 ***
 
-# 1000*1000
+## 1000*1000
 
 ### Height: 100
 
@@ -79,7 +85,7 @@ The test for this matrix size ran relatively quickly as well. Compared with the 
 ### Average Execution Time: 4.370680ms
 
 
-# 1000*1000
+## 1000*1000
 
 ### Height: 100
 
