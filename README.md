@@ -1,11 +1,13 @@
 # Image-Matrix-C-Assembly
 
+<img width="519" height="218" alt="image" src="https://github.com/user-attachments/assets/66586b01-267a-4507-9006-a596a7d08583" />
+
 # 10*10
 ### Height: 10
 ### Width: 10
 ### Integers: (100 "64"s)
 ### Output:
-<img width="519" height="218" alt="image" src="https://github.com/user-attachments/assets/66586b01-267a-4507-9006-a596a7d08583" />
+
 
 ### Average Execution Time: 0.001140ms
 
